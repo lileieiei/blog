@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的博客</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        nav {
+            margin-top: 20px;
+        }
+        
+        nav a {
+            color: #555;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background: #f0f0f0;
+            color: #000;
+        }
+        
+        .post-list {
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .post-item {
+            padding: 25px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .post-item:last-child {
+            border-bottom: none;
+        }
+        
+        .post-item h2 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .post-item h2 a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .post-item h2 a:hover {
+            color: #0066cc;
+        }
+        
+        .post-meta {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .post-excerpt {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .post-content {
+            background: #fff;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: none;
+        }
+        
+        .post-content.active {
+            display: block;
+        }
+        
+        .post-content h1 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .post-content .meta {
+            color: #999;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .post-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #666;
+            text-decoration: none;
+        }
+        
+        .back-btn:hover {
+            color: #333;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 0.9em;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>我的博客</h1>
+        <p>记录生活，分享思考</p>
+        <nav>
+            <a href="#" onclick="showList()">首页</a>
+            <a href="#" onclick="showList()">文章</a>
+            <a href="#about">关于</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- 文章列表 -->
+        <div id="post-list" class="post-list">
+            <article class="post-item">
+                <h2><a href="#" onclick="showPost(1)">我的第一篇博客文章</a></h2>
+                <div class="post-meta">2026年2月26日 · 生活</div>
+                <p class="post-excerpt">
+                    这是我的第一篇博客文章。在这个博客里，我打算记录一些日常的想法和技术笔记...
+                </p>
+            </article>
+
+            <article class="post-item">
+                <h2><a href="#" onclick="showPost(2)">关于OpenClaw的一些想法</a></h2>
+                <div class="post-meta">2026年2月25日 · 技术</div>
+                <p class="post-excerpt">
+                    最近开始用OpenClaw，感觉这个工具很有意思。它可以把AI助手和各种消息平台连接起来...
+                </p>
+            </article>
+
+            <article class="post-item">
+                <h2><a href="#" onclick="showPost(3)">二手硬件捡漏指南</a></h2>
+                <div class="post-meta">2026年2月24日 · 硬件</div>
+                <p class="post-excerpt">
+                    最近在闲鱼上看了不少老机器，总结了一些捡漏的经验。首先要看CPU架构...
+                </p>
+            </article>
+        </div>
+
+        <!-- 文章详情 -->
+        <div id="post-1" class="post-content">
+            <a href="#" class="back-btn" onclick="showList()">← 返回列表</a>
+            <h1>我的第一篇博客文章</h1>
+            <div class="meta">2026年2月26日 · 生活</div>
+            <p>这是我的第一篇博客文章。在这个博客里，我打算记录一些日常的想法和技术笔记。</p>
+            <p>写博客是一个很好的习惯。它可以强迫你把零散的想法整理成连贯的文字，这个过程本身就是一种思考的训练。</p>
+            <p>希望这个博客能持续更新下去。</p>
+        </div>
+
+        <div id="post-2" class="post-content">
+            <a href="#" class="back-btn" onclick="showList()">← 返回列表</a>
+            <h1>关于OpenClaw的一些想法</h1>
+            <div class="meta">2026年2月25日 · 技术</div>
+            <p>最近开始用OpenClaw，感觉这个工具很有意思。它可以把AI助手和各种消息平台连接起来，让AI真正成为日常工作的助手。</p>
+            <p>最喜欢的是它的定时任务功能。可以设置每天自动抓取新闻、监控价格变化，然后把结果推送到飞书或微信。</p>
+            <p>虽然配置起来有点门槛，但一旦跑起来就很省心。</p>
+        </div>
+
+        <div id="post-3" class="post-content">
+            <a href="#" class="back-btn" onclick="showList()">← 返回列表</a>
+            <h1>二手硬件捡漏指南</h1>
+            <div class="meta">2026年2月24日 · 硬件</div>
+            <p>最近在闲鱼上看了不少老机器，总结了一些捡漏的经验。</p>
+            <p>首先要看CPU架构。Sandy Bridge（二代酷睿）及以前的机器，现在基本只能当电子垃圾。Haswell（四代）开始还能凑合用，但也要注意有没有AVX2指令集。</p>
+            <p>内存方面，4G是底线，8G才够用。固态硬盘是必须的，机械硬盘直接pass。</p>
+            <p>价格方面，100-200块的老机器可以考虑，超过300就不如买新的N100小主机了。</p>
+        </div>
+
+        <!-- 关于页面 -->
+        <div id="about" class="post-content">
+            <a href="#" class="back-btn" onclick="showList()">← 返回首页</a>
+            <h1>关于我</h1>
+            <div class="meta">最后更新：2026年2月</div>
+            <p>一个喜欢折腾技术的普通人。</p>
+            <p>兴趣包括：二手硬件、开源软件、自动化工具。</p>
+            <p>联系方式：请通过博客留言。</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 我的博客. Powered by OpenClaw.</p>
+    </footer>
+
+    <script>
+        function showList() {
+            document.getElementById('post-list').classList.remove('hidden');
+            document.querySelectorAll('.post-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            window.scrollTo(0, 0);
+            return false;
+        }
+
+        function showPost(id) {
+            document.getElementById('post-list').classList.add('hidden');
+            document.querySelectorAll('.post-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('post-' + id).classList.add('active');
+            window.scrollTo(0, 0);
+            return false;
+        }
+
+        // 处理锚点
+        if (window.location.hash === '#about') {
+            showList();
+            document.getElementById('post-list').classList.add('hidden');
+            document.getElementById('about').classList.add('active');
+        }
+    </script>
+</body>
+</html>
